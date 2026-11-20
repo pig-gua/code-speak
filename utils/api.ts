@@ -105,7 +105,9 @@ export function searchDictionary(query = '') {
 }
 
 export function getReviewWords() { return request<{ wordIds: number[] }>('/review-words') }
+export function getReviewWordItems() { return request<ApiWord[]>('/review-words/items') }
 export function addReviewWord(wordId: number) { return request<{ wordIds: number[] }>(`/review-words/${wordId}`, 'POST') }
+export function removeReviewWord(wordId: number) { return request<{ wordIds: number[] }>(`/review-words/${wordId}`, 'DELETE') }
 
 export function getProfile() {
   return request<{

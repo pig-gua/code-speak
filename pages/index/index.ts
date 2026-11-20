@@ -1,13 +1,13 @@
-import { ApiLibrary, ApiWord, getDashboard, showRequestError } from '../../utils/api'
+import { ApiLibrary, ApiWord, getDashboard, getReviewWords, showRequestError } from '../../utils/api'
 import { playWordAudio } from '../../utils/audio'
 
 Page({
   data: {
     progress: 0, continueId: 'basic', continueName: '编程基础核心词汇', continueLearned: 0, continueTotal: 0,
-    totalLearned: 0, totalMastered: 0, streakDays: 0, libraries: [] as ApiLibrary[], dailyWord: null as ApiWord | null
+    totalLearned: 0, totalMastered: 0, streakDays: 0, reviewCount: 0, libraries: [] as ApiLibrary[], dailyWord: null as ApiWord | null
   },
   onShow() {
-    getDashboard().then((dashboard) => {
+    Promise.all([getDashboard(), getReviewWords()]).then(([dashboard, review]) => {
       const current = dashboard.continueLibrary
       this.setData({
         libraries: dashboard.libraries,
@@ -19,6 +19,7 @@ Page({
         totalLearned: dashboard.totalLearned,
         totalMastered: dashboard.totalMastered,
         streakDays: dashboard.streakDays,
+        reviewCount: review.wordIds.length,
         dailyWord: dashboard.dailyWord
       })
     }).catch(showRequestError)
@@ -28,5 +29,6 @@ Page({
     tt.navigateTo({ url: `/pages/study/study?library=${library}` })
   },
   openLibraries() { tt.switchTab({ url: '/pages/library/library' }) },
+  openReview() { tt.navigateTo({ url: '/pages/review/review' }) },
   playAudio() { if (this.data.dailyWord) playWordAudio(this.data.dailyWord) }
 })

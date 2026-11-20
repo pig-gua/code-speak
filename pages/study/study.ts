@@ -1,4 +1,4 @@
-import { ApiWord, getStudyWords, showRequestError, submitStudySession } from '../../utils/api'
+import { ApiWord, getReviewWordItems, getStudyWords, removeReviewWord, showRequestError, submitStudySession } from '../../utils/api'
 import { playWordAudio } from '../../utils/audio'
 
 type StudyTouch = { touches: Array<{ clientX?: number; x?: number }> }
@@ -16,6 +16,7 @@ Page({
   data: {
     libraryId: 0,
     libraryName: '',
+    practiceMode: 'library' as 'library' | 'review',
     words: [] as ApiWord[],
     currentWord: null as ApiWord | null,
     currentIndex: 0,
@@ -34,12 +35,20 @@ Page({
   },
 
   onLoad(query: { library?: string }) {
+    if (query.library === 'review') {
+      getReviewWordItems().then((words) => this.initializeWords('复习清单', 0, words, 'review')).catch(showRequestError)
+      return
+    }
     getStudyWords(query.library || 'basic').then(({ library, words }) => {
-      if (words.length === 0) throw new Error('该词库暂未收录单词')
-      this.setData({ libraryId: library.id, libraryName: library.name, words, currentWord: words[0] })
-      tt.setNavigationBarTitle({ title: library.name })
-      if (tt.getStorageSync('codespeak_autoplay')) this.playAudio()
+      this.initializeWords(library.name, library.id, words, 'library')
     }).catch((error) => showRequestError(error))
+  },
+
+  initializeWords(libraryName: string, libraryId: number, words: ApiWord[], practiceMode: 'library' | 'review') {
+    if (words.length === 0) throw new Error(practiceMode === 'review' ? '复习清单为空，请先在词典中添加词汇' : '该词库暂未收录单词')
+    this.setData({ libraryId, libraryName, practiceMode, words, currentWord: words[0] })
+    tt.setNavigationBarTitle({ title: libraryName })
+    if (tt.getStorageSync('codespeak_autoplay')) this.playAudio()
   },
 
   handleTouchStart(event: StudyTouch) {
@@ -101,7 +110,10 @@ Page({
 
   saveSession(results: StudyResult[]) {
     this.setData({ saving: true, saveError: false })
-    submitStudySession(this.data.libraryId, results).then(() => {
+    const request = this.data.practiceMode === 'review'
+      ? Promise.all(results.filter((item) => item.status === 'known').map((item) => removeReviewWord(item.wordId)))
+      : submitStudySession(this.data.libraryId, results)
+    request.then(() => {
       this.setData({ saving: false })
     }).catch((error) => {
       this.setData({ saving: false, saveError: true })
@@ -123,5 +135,9 @@ Page({
     this.setData({ currentIndex: 0, currentWord: this.data.words[0], displayIndex: 1, progress: 0, offsetX: 0, rotation: 0, swipeHint: '', known: 0, review: 0, results: [], finished: false, saving: false, saveError: false, transitioning: false })
   },
 
-  goHome() { if (!this.data.saving && !this.data.saveError) tt.switchTab({ url: '/pages/index/index' }) }
+  goHome() {
+    if (this.data.saving || this.data.saveError) return
+    if (this.data.practiceMode === 'review') tt.navigateBack({ delta: 1 })
+    else tt.switchTab({ url: '/pages/index/index' })
+  }
 })

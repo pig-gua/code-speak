@@ -13,6 +13,7 @@
     <view class="stat-item"><view class="stat-value accent">{{totalMastered}}</view><view class="stat-label">已经认识</view></view>
     <view class="stat-item"><view class="stat-value">{{streakDays}}<text class="stat-unit">天</text></view><view class="stat-label">连续学习</view></view>
   </view>
+  <view class="review-entry" bindtap="openReview"><view class="review-entry-icon">↺</view><view class="review-entry-info"><view>复习清单</view><text>把标记过的术语再巩固一次</text></view><view class="review-entry-count">{{reviewCount}} 词 ›</view></view>
   <view class="section-heading"><view class="section-title">每日一词</view><view class="section-tag">TODAY</view></view>
   <view class="daily-card" tt:if="{{dailyWord}}">
     <view class="word-topline"><view class="word-type">缩写</view><button class="audio-button" bindtap="playAudio">▶</button></view>

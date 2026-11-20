@@ -1,0 +1,22 @@
+.review-page { padding: 36rpx 32rpx 56rpx; }
+.review-eyebrow { color: #2563eb; font-size: 20rpx; font-weight: 600; letter-spacing: 3rpx; }
+.review-title { margin-top: 12rpx; font-size: 38rpx; font-weight: 600; }
+.review-overview { display: flex; align-items: center; justify-content: space-between; margin: 32rpx 0; padding: 30rpx; border-radius: 28rpx; background: #2563eb; color: #fff; }
+.review-count { font-size: 50rpx; font-weight: 600; }
+.review-count-label { margin-top: 4rpx; color: rgba(255,255,255,.72); font-size: 21rpx; }
+.review-start { width: 210rpx; height: 72rpx; padding: 0; border-radius: 36rpx; background: #fff; color: #2563eb; font-size: 24rpx; line-height: 72rpx; }
+.review-start[disabled] { opacity: .5; }
+.review-loading { padding: 80rpx 0; color: #94a3b8; font-size: 23rpx; text-align: center; }
+.review-word-card { display: flex; align-items: flex-start; margin-bottom: 18rpx; padding: 28rpx; border-radius: 24rpx; background: #fff; }
+.review-word-main { flex: 1; min-width: 0; }
+.review-word { font-size: 34rpx; font-weight: 600; word-break: break-word; }
+.review-phonetic { margin-top: 8rpx; color: #64748b; font-size: 23rpx; }
+.review-full-name { margin-top: 14rpx; color: #2563eb; font-size: 22rpx; line-height: 1.5; }
+.review-meaning { margin-top: 14rpx; color: #475569; font-size: 25rpx; }
+.review-word-actions { display: flex; margin-left: 16rpx; }
+.review-word-actions button { width: 56rpx; height: 56rpx; padding: 0; border-radius: 50%; background: rgba(37,99,235,.08); color: #2563eb; font-size: 22rpx; line-height: 56rpx; }
+.review-word-actions .remove { margin-left: 12rpx; background: #f1f5f9; color: #94a3b8; font-size: 30rpx; }
+.review-empty { padding: 90rpx 30rpx; text-align: center; }
+.review-empty-icon { display: flex; align-items: center; justify-content: center; width: 96rpx; height: 96rpx; margin: 0 auto; border-radius: 50%; background: rgba(34,211,170,.12); color: #0f9f7e; font-size: 44rpx; }
+.review-empty-title { margin-top: 26rpx; font-size: 30rpx; font-weight: 500; }
+.review-empty-copy { margin-top: 14rpx; color: #94a3b8; font-size: 22rpx; line-height: 1.6; }

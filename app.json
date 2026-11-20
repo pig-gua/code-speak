@@ -4,6 +4,7 @@
     "pages/onboarding/onboarding",
     "pages/index/index",
     "pages/study/study",
+    "pages/review/review",
     "pages/library/library",
     "pages/dictionary/dictionary",
     "pages/profile/profile"
