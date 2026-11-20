@@ -16,9 +16,13 @@
 .wide-progress { height: 8rpx; margin-top: 26rpx; border-radius: 8rpx; background: #edf2f7; }
 .wide-progress view { height: 100%; border-radius: 8rpx; background: #22d3aa; }
 .library-metrics { display: flex; justify-content: space-between; margin-top: 14rpx; color: #94a3b8; font-size: 21rpx; }
-.learn-button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 74rpx; margin-top: 24rpx; padding: 0 26rpx; border-radius: 20rpx; background: #2563eb; color: #fff; font-size: 25rpx; line-height: 74rpx; }
+.library-actions { display: flex; align-items: center; gap: 16rpx; margin-top: 24rpx; }
+.learn-button { display: flex; flex: 1; align-items: center; justify-content: space-between; height: 74rpx; margin: 0; padding: 0 26rpx; border-radius: 20rpx; background: #2563eb; color: #fff; font-size: 25rpx; line-height: 74rpx; }
+.remove-library { width: 120rpx; height: 74rpx; margin: 0; padding: 0; border-radius: 20rpx; background: #f1f5f9; color: #64748b; font-size: 23rpx; line-height: 74rpx; }
 .recommended-label { margin-top: 42rpx; }
 .recommended-card { padding: 24rpx 28rpx; }
 .recommended-symbol { background: rgba(34,211,170,.1); color: #0f9f7e; }
 .add-button { width: 58rpx; height: 58rpx; padding: 0; border-radius: 50%; background: rgba(37,99,235,.08); color: #2563eb; font-size: 34rpx; line-height: 54rpx; }
 .empty-recommendation { padding: 40rpx; color: #94a3b8; font-size: 23rpx; text-align: center; }
+.empty-learning { margin-bottom: 24rpx; padding: 42rpx 24rpx; border: 1rpx dashed #dbe4ef; border-radius: 24rpx; color: #64748b; font-size: 27rpx; text-align: center; }
+.empty-learning text { display: block; margin-top: 12rpx; color: #94a3b8; font-size: 22rpx; }
