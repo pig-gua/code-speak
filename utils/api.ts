@@ -100,9 +100,10 @@ export function getDashboard() {
   }>('/dashboard')
 }
 
-export function searchDictionary(query = '') {
-  return request<{ query: string; results: ApiWord[]; history: string[]; hotWords: ApiWord[] }>(`/dictionary?query=${encodeURIComponent(query)}`)
+export function searchDictionary(query = '', recordHistory = false) {
+  return request<{ query: string; results: ApiWord[]; history: string[]; hotWords: ApiWord[] }>(`/dictionary?query=${encodeURIComponent(query)}&recordHistory=${recordHistory}`)
 }
+export function clearDictionaryHistory() { return request<string[]>('/dictionary/history', 'DELETE') }
 
 export function getReviewWords() { return request<{ wordIds: number[] }>('/review-words') }
 export function getReviewWordItems() { return request<ApiWord[]>('/review-words/items') }
