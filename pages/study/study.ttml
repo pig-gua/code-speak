@@ -26,8 +26,9 @@
   </view>
 
   <view class="summary-card" tt:if="{{finished}}">
-    <view class="summary-icon">✓</view><view class="summary-eyebrow">WELL DONE</view><view class="summary-title">本轮学习完成</view><view class="summary-subtitle">每一次开口，都让你更接近专业表达</view>
+    <view class="summary-icon {{saveError ? 'error' : ''}}">{{saveError ? '!' : '✓'}}</view><view class="summary-eyebrow">WELL DONE</view><view class="summary-title">{{saveError ? '学习记录未保存' : saving ? '正在保存学习记录' : '本轮学习完成'}}</view><view class="summary-subtitle">{{saveError ? '请检查网络后重试，本轮结果仍会保留' : '每一次开口，都让你更接近专业表达'}}</view>
     <view class="summary-stats"><view><text>{{words.length}}</text><view>学习词语</view></view><view><text class="green">{{known}}</text><view>已经认识</view></view><view><text class="blue">{{review}}</text><view>需要复习</view></view></view>
-    <button class="summary-primary" bindtap="restart">再学一轮</button><button class="summary-secondary" bindtap="goHome">返回首页</button>
+    <button tt:if="{{saveError}}" class="summary-primary" bindtap="retrySave">重新保存</button>
+    <view tt:elif="{{!saving}}"><button class="summary-primary" bindtap="restart">再学一轮</button><button class="summary-secondary" bindtap="goHome">返回首页</button></view>
   </view>
 </view>

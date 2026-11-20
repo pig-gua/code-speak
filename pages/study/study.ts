@@ -28,6 +28,8 @@ Page({
     review: 0,
     results: [] as StudyResult[],
     finished: false,
+    saving: false,
+    saveError: false,
     transitioning: false
   },
 
@@ -92,9 +94,23 @@ Page({
         swipeHint: '',
         transitioning: false
       })
-      if (finished) submitStudySession(this.data.libraryId, results).catch(showRequestError)
+      if (finished) this.saveSession(results)
       else if (tt.getStorageSync('codespeak_autoplay')) this.playAudio()
     }, 180)
+  },
+
+  saveSession(results: StudyResult[]) {
+    this.setData({ saving: true, saveError: false })
+    submitStudySession(this.data.libraryId, results).then(() => {
+      this.setData({ saving: false })
+    }).catch((error) => {
+      this.setData({ saving: false, saveError: true })
+      showRequestError(error)
+    })
+  },
+
+  retrySave() {
+    if (!this.data.saving) this.saveSession(this.data.results)
   },
 
   playAudio() {
@@ -102,9 +118,10 @@ Page({
   },
 
   restart() {
+    if (this.data.saving || this.data.saveError) return
     currentOffset = 0
-    this.setData({ currentIndex: 0, currentWord: this.data.words[0], displayIndex: 1, progress: 0, offsetX: 0, rotation: 0, swipeHint: '', known: 0, review: 0, results: [], finished: false, transitioning: false })
+    this.setData({ currentIndex: 0, currentWord: this.data.words[0], displayIndex: 1, progress: 0, offsetX: 0, rotation: 0, swipeHint: '', known: 0, review: 0, results: [], finished: false, saving: false, saveError: false, transitioning: false })
   },
 
-  goHome() { tt.switchTab({ url: '/pages/index/index' }) }
+  goHome() { if (!this.data.saving && !this.data.saveError) tt.switchTab({ url: '/pages/index/index' }) }
 })
