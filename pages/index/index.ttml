@@ -6,7 +6,7 @@
   <view class="continue-card">
     <view class="continue-label">继续学习</view><view class="continue-title">{{continueName}}</view><view class="continue-meta">已学习 {{continueLearned}} / {{continueTotal}} 个单词</view>
     <view class="hero-progress"><view class="hero-progress-value" style="width: {{progress}}%"></view></view>
-    <button class="continue-button" bindtap="startLearning" data-id="{{continueId}}">{{continueLearned > 0 ? '继续上次学习' : '开始学习'}} <text>→</text></button><view class="hero-code">&lt;/&gt;</view>
+    <button class="continue-button" bindtap="startLearning" data-id="{{continueId}}">{{continueId ? (continueLearned > 0 ? '继续上次学习' : '开始学习') : '去选择词库'}} <text>→</text></button><view class="hero-code">&lt;/&gt;</view>
   </view>
   <view class="stats-row">
     <view class="stat-item"><view class="stat-value">{{totalLearned}}</view><view class="stat-label">累计学习</view></view>
