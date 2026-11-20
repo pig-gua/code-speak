@@ -1,4 +1,7 @@
 <view class="study-page">
+  <view class="page-state" tt:if="{{loading}}">正在准备学习卡片...</view>
+  <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">暂时无法开始学习</view><view>{{loadError}}</view><button class="page-retry" bindtap="goHome">返回</button></view>
+  <view tt:else>
   <view class="study-header">
     <view><view class="study-library">{{libraryName}}</view><view class="study-progress-copy" tt:if="{{!finished}}">{{displayIndex}} / {{words.length}}</view></view>
     <view class="study-percent">{{progress}}%</view>
@@ -30,5 +33,6 @@
     <view class="summary-stats"><view><text>{{words.length}}</text><view>学习词语</view></view><view><text class="green">{{known}}</text><view>已经认识</view></view><view><text class="blue">{{review}}</text><view>需要复习</view></view></view>
     <button tt:if="{{saveError}}" class="summary-primary" bindtap="retrySave">重新保存</button>
     <view tt:elif="{{!saving}}"><button class="summary-primary" bindtap="restart">再学一轮</button><button class="summary-secondary" bindtap="goHome">返回首页</button></view>
+  </view>
   </view>
 </view>

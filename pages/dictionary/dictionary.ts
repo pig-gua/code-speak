@@ -1,5 +1,5 @@
 import { addReviewWord, ApiWord, clearDictionaryHistory, getReviewWords, searchDictionary, showRequestError } from '../../utils/api'
-import { playWordAudio } from '../../utils/audio'
+import { playWordAudio, stopWordAudio } from '../../utils/audio'
 
 type InputEvent = { detail: { value: string } }
 type WordEvent = { currentTarget: { dataset: { word: string } } }
@@ -109,5 +109,8 @@ Page({
   onUnload() {
     searchSequence++
     if (searchTimer) clearTimeout(searchTimer)
-  }
+    stopWordAudio()
+  },
+
+  onHide() { stopWordAudio() }
 })

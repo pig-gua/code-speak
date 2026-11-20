@@ -1,19 +1,29 @@
 import { getProfile, logout, saveAutoplay, showRequestError } from '../../utils/api'
 
 Page({
-  data: { autoplay: false, libraryCount: 0, totalLearned: 0, totalMastered: 0, streakDays: 0 },
+  data: { autoplay: false, libraryCount: 0, totalLearned: 0, totalMastered: 0, streakDays: 0, levelBadge: 'LV.01', levelTip: '再掌握 10 词升级', loading: true, loadError: '' },
 
-  onShow() {
+  onShow() { this.loadProfile() },
+  loadProfile() {
+    this.setData({ loading: true, loadError: '' })
     getProfile().then((profile) => {
+      const level = Math.min(99, Math.floor(profile.totalMastered / 10) + 1)
+      const remaining = level === 99 ? 0 : level * 10 - profile.totalMastered
       this.setData({
         autoplay: profile.autoplay,
         libraryCount: profile.libraryCount,
         totalLearned: profile.totalLearned,
         totalMastered: profile.totalMastered,
-        streakDays: profile.streakDays
+        streakDays: profile.streakDays,
+        levelBadge: `LV.${String(level).padStart(2, '0')}`,
+        levelTip: remaining ? `再掌握 ${remaining} 词升级` : '已达到最高等级',
+        loading: false
       })
       tt.setStorageSync('codespeak_autoplay', profile.autoplay)
-    }).catch(showRequestError)
+    }).catch((error) => {
+      this.setData({ loading: false, loadError: error instanceof Error ? error.message : '个人信息加载失败' })
+      showRequestError(error)
+    })
   },
   openLibraries() { tt.switchTab({ url: '/pages/library/library' }) },
   openPreferences() { tt.navigateTo({ url: '/pages/onboarding/onboarding?mode=edit' }) },

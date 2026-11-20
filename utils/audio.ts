@@ -27,3 +27,10 @@ export function playWordAudio(word: { id: number; word: string }) {
   })
   context.play()
 }
+
+export function stopWordAudio() {
+  if (!activeAudio) return
+  activeAudio.stop()
+  activeAudio.destroy()
+  activeAudio = null
+}

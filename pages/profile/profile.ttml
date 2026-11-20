@@ -1,7 +1,10 @@
 <view class="profile-page">
+  <view class="page-state" tt:if="{{loading}}">正在加载个人信息...</view>
+  <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">个人信息暂时无法加载</view><view>{{loadError}}</view><button class="page-retry" bindtap="loadProfile">重新加载</button></view>
+  <view tt:else>
   <view class="profile-card">
     <open-data class="avatar avatar-open-data" type="userAvatarUrl"></open-data>
-    <view class="profile-info"><open-data class="profile-name" type="userNickName"></open-data><view class="profile-id">CodeSpeak Learner</view></view><view class="profile-badge">LV.01</view>
+    <view class="profile-info"><open-data class="profile-name" type="userNickName"></open-data><view class="profile-id">{{levelTip}}</view></view><view class="profile-badge">{{levelBadge}}</view>
   </view>
   <view class="profile-stats"><view><text>{{totalLearned}}</text><view>累计学习</view></view><view><text class="green">{{totalMastered}}</text><view>已经认识</view></view><view><text>{{streakDays}}</text><view>连续学习 / 天</view></view></view>
   <view class="menu-group">
@@ -14,4 +17,5 @@
     <view class="menu-item" bindtap="showPrivacy"><view class="menu-symbol">PR</view><view class="menu-name">隐私说明</view><view class="menu-arrow">›</view></view>
   </view>
   <button class="logout-button" bindtap="logout">退出登录</button><view class="version">码语 CodeSpeak · v1.0.0</view>
+  </view>
 </view>

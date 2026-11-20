@@ -1,4 +1,7 @@
 <view class="home-page">
+  <view class="page-state" tt:if="{{loading}}">正在准备今天的学习内容...</view>
+  <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">首页暂时无法加载</view><view>{{loadError}}</view><button class="page-retry" bindtap="loadDashboard">重新加载</button></view>
+  <view tt:else>
   <view class="home-header">
     <view><view class="eyebrow">CODESPEAK</view><view class="page-title">今天，也从开口开始</view><view class="page-subtitle">每一个术语，都值得被准确表达</view></view>
     <image class="mini-logo" src="/icon-1024.jpg" mode="aspectFit" />
@@ -16,7 +19,7 @@
   <view class="review-entry" bindtap="openReview"><view class="review-entry-icon">↺</view><view class="review-entry-info"><view>复习清单</view><text>把标记过的术语再巩固一次</text></view><view class="review-entry-count">{{reviewCount}} 词 ›</view></view>
   <view class="section-heading"><view class="section-title">每日一词</view><view class="section-tag">TODAY</view></view>
   <view class="daily-card" tt:if="{{dailyWord}}">
-    <view class="word-topline"><view class="word-type">缩写</view><button class="audio-button" bindtap="playAudio">▶</button></view>
+    <view class="word-topline"><view class="word-type">{{dailyWord.fullName ? '缩写' : '专业词汇'}}</view><button class="audio-button" bindtap="playAudio">▶</button></view>
     <view class="daily-word">{{dailyWord.word}}</view><view class="phonetic">{{dailyWord.phonetic}}</view><view class="full-name">{{dailyWord.fullName}}</view><view class="meaning">{{dailyWord.meaning}}</view>
   </view>
   <view class="section-heading library-heading"><view class="section-title">我的词库</view><button class="text-button" bindtap="openLibraries">全部词库 ›</button></view>
@@ -24,5 +27,6 @@
     <view class="library-symbol">{{item.symbol}}</view>
     <view class="library-info"><view class="library-name">{{item.name}}</view><view class="library-progress"><view style="width: {{item.progress}}%"></view></view></view>
     <view class="library-count">{{item.learned}}<text>/{{item.total}}</text></view>
+  </view>
   </view>
 </view>

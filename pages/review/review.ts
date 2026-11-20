@@ -1,17 +1,17 @@
 import { ApiWord, getReviewWordItems, removeReviewWord, showRequestError } from '../../utils/api'
-import { playWordAudio } from '../../utils/audio'
+import { playWordAudio, stopWordAudio } from '../../utils/audio'
 
 type WordEvent = { currentTarget: { dataset: { id: number } } }
 
 Page({
-  data: { words: [] as ApiWord[], loading: true },
+  data: { words: [] as ApiWord[], loading: true, loadError: '' },
 
   onShow() { this.loadWords() },
 
   loadWords() {
-    this.setData({ loading: true })
+    this.setData({ loading: true, loadError: '' })
     getReviewWordItems().then((words) => this.setData({ words, loading: false })).catch((error) => {
-      this.setData({ loading: false })
+      this.setData({ loading: false, loadError: error instanceof Error ? error.message : '复习清单加载失败' })
       showRequestError(error)
     })
   },
@@ -41,5 +41,8 @@ Page({
         }).catch(showRequestError)
       }
     })
-  }
+  },
+
+  onHide() { stopWordAudio() },
+  onUnload() { stopWordAudio() }
 })

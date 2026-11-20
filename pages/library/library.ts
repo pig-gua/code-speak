@@ -3,12 +3,16 @@ import { addLibrary, ApiLibrary, getLibraries, savePreferences, showRequestError
 type LibraryEvent = { currentTarget: { dataset: { id: string } } }
 
 Page({
-  data: { learning: [] as ApiLibrary[], recommended: [] as ApiLibrary[], pendingCode: '' },
+  data: { learning: [] as ApiLibrary[], recommended: [] as ApiLibrary[], pendingCode: '', loading: true, loadError: '' },
   onShow() { this.loadLibraries() },
   loadLibraries() {
+    this.setData({ loading: true, loadError: '' })
     getLibraries().then((libraries) => {
-      this.setData({ learning: libraries.filter((item) => item.selected), recommended: libraries.filter((item) => !item.selected) })
-    }).catch(showRequestError)
+      this.setData({ learning: libraries.filter((item) => item.selected), recommended: libraries.filter((item) => !item.selected), loading: false })
+    }).catch((error) => {
+      this.setData({ loading: false, loadError: error instanceof Error ? error.message : '词库加载失败' })
+      showRequestError(error)
+    })
   },
   startLearning(event: LibraryEvent) {
     tt.navigateTo({ url: `/pages/study/study?library=${event.currentTarget.dataset.id}` })

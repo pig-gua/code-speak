@@ -2,6 +2,7 @@
   <view class="review-eyebrow">REVIEW & REMEMBER</view><view class="review-title">复习，让表达更笃定</view>
   <view class="review-overview"><view><view class="review-count">{{words.length}}</view><view class="review-count-label">个待复习词汇</view></view><button class="review-start" disabled="{{words.length === 0}}" bindtap="startReview">开始复习 →</button></view>
   <view class="review-loading" tt:if="{{loading}}">正在加载复习清单...</view>
+  <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">复习清单暂时无法加载</view><view>{{loadError}}</view><button class="page-retry" bindtap="loadWords">重新加载</button></view>
   <view class="review-list" tt:else>
     <view class="review-word-card" tt:for="{{words}}" tt:key="id">
       <view class="review-word-main"><view class="review-word">{{item.word}}</view><view class="review-phonetic">{{item.phonetic}}</view><view class="review-full-name" tt:if="{{item.fullName}}">{{item.fullName}}</view><view class="review-meaning">{{item.meaning}}</view></view>

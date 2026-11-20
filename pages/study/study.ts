@@ -1,5 +1,5 @@
 import { ApiWord, getReviewWordItems, getStudyWords, removeReviewWord, showRequestError, submitStudySession } from '../../utils/api'
-import { playWordAudio } from '../../utils/audio'
+import { playWordAudio, stopWordAudio } from '../../utils/audio'
 
 type StudyTouch = { touches: Array<{ clientX?: number; x?: number }> }
 type StudyResult = { wordId: number; status: 'known' | 'review' }
@@ -31,22 +31,29 @@ Page({
     finished: false,
     saving: false,
     saveError: false,
-    transitioning: false
+    transitioning: false,
+    loading: true,
+    loadError: ''
   },
 
   onLoad(query: { library?: string }) {
     if (query.library === 'review') {
-      getReviewWordItems().then((words) => this.initializeWords('复习清单', 0, words, 'review')).catch(showRequestError)
+      getReviewWordItems().then((words) => this.initializeWords('复习清单', 0, words, 'review')).catch((error) => this.handleLoadError(error))
       return
     }
     getStudyWords(query.library || 'basic').then(({ library, words }) => {
       this.initializeWords(library.name, library.id, words, 'library')
-    }).catch((error) => showRequestError(error))
+    }).catch((error) => this.handleLoadError(error))
+  },
+
+  handleLoadError(error: unknown) {
+    this.setData({ loading: false, loadError: error instanceof Error ? error.message : '学习内容加载失败' })
+    showRequestError(error)
   },
 
   initializeWords(libraryName: string, libraryId: number, words: ApiWord[], practiceMode: 'library' | 'review') {
     if (words.length === 0) throw new Error(practiceMode === 'review' ? '复习清单为空，请先在词典中添加词汇' : '该词库暂未收录单词')
-    this.setData({ libraryId, libraryName, practiceMode, words, currentWord: words[0] })
+    this.setData({ libraryId, libraryName, practiceMode, words, currentWord: words[0], loading: false, loadError: '' })
     tt.setNavigationBarTitle({ title: libraryName })
     if (tt.getStorageSync('codespeak_autoplay')) this.playAudio()
   },
@@ -139,5 +146,8 @@ Page({
     if (this.data.saving || this.data.saveError) return
     if (this.data.practiceMode === 'review') tt.navigateBack({ delta: 1 })
     else tt.switchTab({ url: '/pages/index/index' })
-  }
+  },
+
+  onHide() { stopWordAudio() },
+  onUnload() { stopWordAudio() }
 })
