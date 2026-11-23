@@ -11,15 +11,15 @@
 .review-word-card { margin-bottom: 18rpx; padding: 28rpx; border-radius: 24rpx; background: #fff; }
 .review-card-top { display: flex; align-items: flex-start; justify-content: space-between; }
 .review-library { margin-bottom: 10rpx; color: #94a3b8; font-size: 19rpx; }
-.review-word { font-size: 34rpx; font-weight: 600; word-break: break-word; }
+.review-word { display: block; font-size: 34rpx; font-weight: 600; word-break: break-word; }
 .review-word-actions { display: flex; flex-shrink: 0; margin-left: 16rpx; }
 .review-word-actions button { width: 56rpx; height: 56rpx; margin-left: 10rpx; padding: 0; border-radius: 50%; background: rgba(37,99,235,.08); color: #2563eb; font-size: 20rpx; line-height: 56rpx; }
 .review-word-actions .remove { background: #f1f5f9; color: #94a3b8; font-size: 30rpx; }
 .review-phonetic { margin-top: 8rpx; color: #64748b; font-size: 23rpx; }
-.review-full-name { margin-top: 14rpx; color: #2563eb; font-size: 22rpx; line-height: 1.5; }
+.review-full-name { display: block; margin-top: 14rpx; color: #2563eb; font-size: 22rpx; line-height: 1.5; }
 .review-meaning { margin-top: 14rpx; color: #475569; font-size: 25rpx; }
 .note-button { margin: 20rpx 0 0; padding: 0; background: transparent; color: #2563eb; font-size: 21rpx; line-height: 1.5; }
-.note-display { margin-top: 16rpx; padding: 20rpx; border-left: 5rpx solid #22d3aa; border-radius: 12rpx; background: #f8fafc; color: #64748b; font-size: 22rpx; line-height: 1.6; }
+.note-display { display: block; margin-top: 16rpx; padding: 20rpx; border-left: 5rpx solid #22d3aa; border-radius: 12rpx; background: #f8fafc; color: #64748b; font-size: 22rpx; line-height: 1.6; }
 .note-editor { margin-top: 18rpx; padding: 20rpx; border-radius: 16rpx; background: #f8fafc; }
 .note-editor input { height: 64rpx; padding: 0 16rpx; border-radius: 12rpx; background: #fff; font-size: 22rpx; }
 .note-editor > view { display: flex; justify-content: flex-end; margin-top: 14rpx; }

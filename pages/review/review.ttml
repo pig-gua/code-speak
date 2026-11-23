@@ -5,10 +5,10 @@
   <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">常用术语暂时无法加载</view><view>{{loadError}}</view><button class="page-retry" bindtap="loadWords">重新加载</button></view>
   <view class="review-list" tt:else>
     <view class="review-word-card" tt:for="{{words}}" tt:key="id">
-      <view class="review-card-top"><view><view class="review-library">{{item.libraryName}}</view><view class="review-word">{{item.word}}</view></view><view class="review-word-actions"><button data-id="{{item.id}}" bindtap="playAudio">▶</button><button data-id="{{item.id}}" bindtap="copyWord">复制</button><button class="remove" data-id="{{item.id}}" bindtap="removeWord">×</button></view></view>
-      <view class="review-phonetic">{{item.phonetic}}</view><view class="review-full-name" tt:if="{{item.fullName}}">{{item.fullName}}</view><view class="review-meaning">{{item.meaning}}</view>
+      <view class="review-card-top"><view><view class="review-library">{{item.libraryName}}</view><text class="review-word" selectable>{{item.word}}</text></view><view class="review-word-actions"><button data-id="{{item.id}}" bindtap="playAudio">▶</button><button data-id="{{item.id}}" bindtap="copyWord">复制</button><button class="remove" data-id="{{item.id}}" bindtap="removeWord">×</button></view></view>
+      <view class="review-phonetic">{{item.phonetic}}</view><text class="review-full-name" tt:if="{{item.fullName}}" selectable>{{item.fullName}}</text><view class="review-meaning">{{item.meaning}}</view>
       <button class="note-button" data-id="{{item.id}}" bindtap="editNote">{{item.note ? '编辑工作备注' : '＋ 添加工作备注'}}</button>
-      <view class="note-display" tt:if="{{item.note && editingWordId !== item.id}}">{{item.note}}</view>
+      <text class="note-display" tt:if="{{item.note && editingWordId !== item.id}}" selectable>{{item.note}}</text>
       <view class="note-editor" tt:if="{{editingWordId === item.id}}"><input value="{{noteDraft}}" maxlength="120" placeholder="例如：需求评审前确认接口定义" bindinput="handleNoteInput" /><view><button bindtap="cancelNote">取消</button><button class="save-note" loading="{{savingNote}}" bindtap="saveNote">保存备注</button></view></view>
     </view>
     <view class="review-empty" tt:if="{{words.length === 0}}"><view class="review-empty-icon">☆</view><view class="review-empty-title">还没有常用术语</view><view class="review-empty-copy">在术语详情点击“加入常用术语”，即可收藏并添加工作备注</view></view>

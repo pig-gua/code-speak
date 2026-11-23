@@ -1,5 +1,6 @@
 import { addReviewWord, ApiWord, clearDictionaryHistory, getRelatedWords, getReviewWords, searchDictionary, showRequestError } from '../../utils/api'
 import { playWordAudio, stopWordAudio } from '../../utils/audio'
+import { copyToClipboard } from '../../utils/clipboard'
 
 declare function clearTimeout(timer: ReturnType<typeof setTimeout>): void
 
@@ -112,7 +113,7 @@ Page({
     const field = event.currentTarget.dataset.field || 'word'
     if (!selectedWord) return
     const value = selectedWord[field] || selectedWord.word
-    tt.setClipboardData({ data: value, success: () => tt.showToast({ title: '已复制，可直接用于工作沟通', icon: 'none' }), fail: () => tt.showToast({ title: '复制失败，请重试', icon: 'none' }) })
+    copyToClipboard(value, '已复制，可直接用于工作沟通')
   },
 
   addReview() {

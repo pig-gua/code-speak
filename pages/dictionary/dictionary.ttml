@@ -3,10 +3,10 @@
   <view class="search-box"><text class="search-icon">⌕</text><input value="{{query}}" placeholder="搜索编程术语，如 API、缓存" placeholder-class="search-placeholder" confirm-type="search" bindinput="handleInput" bindconfirm="handleConfirm" /><button tt:if="{{query}}" class="clear-button" bindtap="clearSearch">×</button></view>
   <view tt:if="{{selectedWord}}" class="word-detail">
     <view class="detail-category">{{selectedWord.fullName ? '缩写术语' : '专业术语'}}</view><button class="detail-audio" bindtap="playAudio">▶</button><button class="detail-back" bindtap="backToResults">‹ 返回查询结果</button>
-    <view class="detail-word">{{selectedWord.word}}</view><view class="detail-phonetic">{{selectedWord.phonetic}}</view>
-    <view class="detail-label" tt:if="{{selectedWord.fullName}}">完整全称</view><view class="detail-full-name" tt:if="{{selectedWord.fullName}}">{{selectedWord.fullName}}</view>
+    <text class="detail-word" selectable>{{selectedWord.word}}</text><view class="detail-phonetic">{{selectedWord.phonetic}}</view>
+    <view class="detail-label" tt:if="{{selectedWord.fullName}}">完整全称</view><text class="detail-full-name" tt:if="{{selectedWord.fullName}}" selectable>{{selectedWord.fullName}}</text>
     <view class="detail-label">中文释义</view><view class="detail-meaning">{{selectedWord.meaning}}</view>
-    <view class="example-card"><view class="detail-label">工作表达示例</view><view>{{selectedWord.example}}</view><button data-field="example" bindtap="copyText">复制例句</button></view>
+    <view class="example-card"><view class="detail-label">工作表达示例</view><text selectable>{{selectedWord.example}}</text><button data-field="example" bindtap="copyText">复制例句</button></view>
     <view class="copy-actions"><button data-field="word" bindtap="copyText">复制术语</button><button tt:if="{{selectedWord.fullName}}" data-field="fullName" bindtap="copyText">复制完整全称</button><button open-type="share">分享</button></view>
     <button class="review-add {{addedToReview ? 'added' : ''}}" disabled="{{addedToReview}}" bindtap="addReview">{{addedToReview ? '✓ 已加入常用术语' : '☆ 加入常用术语'}}</button>
     <view class="related-section"><view class="dictionary-section-title">相关术语</view><view tt:if="{{loadingRelated}}" class="related-loading">正在查找相关术语...</view><view class="related-list"><button tt:for="{{relatedWords}}" tt:key="id" data-id="{{item.id}}" bindtap="selectWord">{{item.word}}<text>{{item.meaning}}</text></button></view></view>

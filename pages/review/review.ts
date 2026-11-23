@@ -1,5 +1,6 @@
 import { ApiWord, getReviewWordItems, removeReviewWord, showRequestError, updateReviewNote } from '../../utils/api'
 import { playWordAudio, stopWordAudio } from '../../utils/audio'
+import { copyToClipboard } from '../../utils/clipboard'
 
 type WordEvent = { currentTarget: { dataset: { id: number } } }
 type NoteEvent = { detail: { value: string } }
@@ -25,7 +26,7 @@ Page({
   },
   copyWord(event: WordEvent) {
     const word = this.data.words.find((item) => item.id === Number(event.currentTarget.dataset.id))
-    if (word) tt.setClipboardData({ data: word.word })
+    if (word) copyToClipboard(word.word)
   },
 
   editNote(event: WordEvent) {
