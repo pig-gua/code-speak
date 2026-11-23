@@ -10,7 +10,7 @@ Page({
     getLibraries().then((libraries) => {
       this.setData({ learning: libraries.filter((item) => item.selected), recommended: libraries.filter((item) => !item.selected), loading: false })
     }).catch((error) => {
-      this.setData({ loading: false, loadError: error instanceof Error ? error.message : '词库加载失败' })
+      this.setData({ loading: false, loadError: error instanceof Error ? error.message : '术语集加载失败' })
       showRequestError(error)
     })
   },
@@ -23,7 +23,7 @@ Page({
     this.setData({ pendingCode: code })
     addLibrary(code).then((libraries) => {
       this.setData({ learning: libraries.filter((item) => item.selected), recommended: libraries.filter((item) => !item.selected), pendingCode: '' })
-      tt.showToast({ title: '词库已添加', icon: 'success' })
+      tt.showToast({ title: '术语集已添加', icon: 'success' })
     }).catch((error) => {
       this.setData({ pendingCode: '' })
       showRequestError(error)
@@ -33,13 +33,9 @@ Page({
     const code = event.currentTarget.dataset.id
     const library = this.data.learning.find((item) => item.code === code)
     if (!library || this.data.pendingCode) return
-    if (this.data.learning.length <= 1) {
-      tt.showToast({ title: '请至少保留一个学习词库', icon: 'none' })
-      return
-    }
     tt.showModal({
-      title: '移出学习列表',
-      content: `确定移出“${library.name}”吗？已有学习记录会保留，随时可重新添加。`,
+      title: '移出常用场景',
+      content: `确定移出“${library.name}”吗？已有速览记录会保留，随时可重新添加。`,
       confirmText: '移出',
       success: (result) => {
         if (!result.confirm) return
@@ -47,7 +43,7 @@ Page({
         const codes = this.data.learning.filter((item) => item.code !== code).map((item) => item.code)
         savePreferences(codes).then((libraries) => {
           this.setData({ learning: libraries.filter((item) => item.selected), recommended: libraries.filter((item) => !item.selected), pendingCode: '' })
-          tt.showToast({ title: '已移出，进度已保留', icon: 'success' })
+          tt.showToast({ title: '已移出，记录已保留', icon: 'success' })
         }).catch((error) => {
           this.setData({ pendingCode: '' })
           showRequestError(error)

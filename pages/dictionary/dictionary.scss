@@ -1,7 +1,8 @@
 .dictionary-page { padding: 36rpx 32rpx 56rpx; }
 .dictionary-eyebrow { color: #2563eb; font-size: 20rpx; font-weight: 600; letter-spacing: 3rpx; }
 .dictionary-title { margin-top: 12rpx; font-size: 38rpx; font-weight: 600; }
-.search-box { display: flex; align-items: center; height: 92rpx; margin: 32rpx 0; padding: 0 24rpx; border: 2rpx solid transparent; border-radius: 24rpx; background: #fff; box-shadow: 0 8rpx 28rpx rgba(15,23,42,.04); }
+.dictionary-subtitle { margin-top: 12rpx; color: #94a3b8; font-size: 22rpx; }
+.search-box { display: flex; align-items: center; height: 92rpx; margin: 30rpx 0; padding: 0 24rpx; border: 2rpx solid transparent; border-radius: 24rpx; background: #fff; box-shadow: 0 8rpx 28rpx rgba(15,23,42,.04); }
 .search-box:focus-within { border-color: rgba(37,99,235,.3); }
 .search-icon { margin-right: 16rpx; color: #64748b; font-size: 38rpx; }
 .search-box input { flex: 1; height: 100%; font-size: 26rpx; }
@@ -10,7 +11,7 @@
 .dictionary-section-title { margin: 10rpx 0 20rpx; color: #64748b; font-size: 24rpx; font-weight: 500; }
 .history-heading { display: flex; align-items: center; justify-content: space-between; }
 .history-clear { margin: 0; padding: 0 8rpx; background: transparent; color: #94a3b8; font-size: 22rpx; line-height: 1.5; }
-.search-loading { padding: 70rpx 20rpx; color: #94a3b8; font-size: 24rpx; text-align: center; }
+.search-loading, .related-loading { padding: 50rpx 20rpx; color: #94a3b8; font-size: 23rpx; text-align: center; }
 .history-list { display: flex; flex-wrap: wrap; }
 .history-list button { margin: 0 14rpx 14rpx 0; padding: 0 24rpx; height: 58rpx; border-radius: 29rpx; background: rgba(37,99,235,.07); color: #2563eb; font-size: 23rpx; line-height: 58rpx; }
 .hot-title { margin-top: 34rpx; }
@@ -24,12 +25,22 @@
 .detail-category { display: inline-block; padding: 6rpx 14rpx; border-radius: 12rpx; background: rgba(34,211,170,.1); color: #0f9f7e; font-size: 20rpx; }
 .detail-audio { position: absolute; top: 28rpx; right: 28rpx; width: 60rpx; height: 60rpx; padding: 0 0 0 4rpx; border-radius: 50%; background: rgba(37,99,235,.08); color: #2563eb; font-size: 21rpx; line-height: 60rpx; }
 .detail-back { margin: 22rpx 0 0; padding: 0; background: transparent; color: #64748b; font-size: 22rpx; line-height: 1.5; text-align: left; }
-.detail-word { margin-top: 30rpx; font-size: 54rpx; font-weight: 600; }
+.detail-word { margin-top: 26rpx; font-size: 54rpx; font-weight: 600; word-break: break-word; }
 .detail-phonetic { margin-top: 10rpx; color: #64748b; font-size: 25rpx; }
-.detail-full-name { margin-top: 28rpx; color: #2563eb; font-size: 26rpx; line-height: 1.5; }
-.detail-meaning { margin-top: 18rpx; font-size: 30rpx; }
-.review-add { width: 100%; height: 78rpx; margin-top: 32rpx; border-radius: 39rpx; background: #2563eb; color: #fff; font-size: 25rpx; line-height: 78rpx; }
+.detail-label { margin-top: 26rpx; color: #94a3b8; font-size: 20rpx; }
+.detail-full-name { margin-top: 8rpx; color: #2563eb; font-size: 26rpx; line-height: 1.5; }
+.detail-meaning { margin-top: 8rpx; font-size: 29rpx; }
+.example-card { margin-top: 26rpx; padding: 24rpx; border-radius: 20rpx; background: #f8fafc; color: #475569; font-size: 24rpx; line-height: 1.7; }
+.example-card .detail-label { margin-top: 0; }
+.example-card button { margin: 16rpx 0 0; padding: 0; background: transparent; color: #2563eb; font-size: 21rpx; line-height: 1.5; }
+.copy-actions { display: flex; gap: 12rpx; margin-top: 24rpx; }
+.copy-actions button { flex: 1; height: 64rpx; margin: 0; padding: 0 12rpx; border-radius: 18rpx; background: rgba(37,99,235,.08); color: #2563eb; font-size: 21rpx; line-height: 64rpx; }
+.review-add { width: 100%; height: 78rpx; margin-top: 20rpx; border-radius: 39rpx; background: #2563eb; color: #fff; font-size: 25rpx; line-height: 78rpx; }
 .review-add.added, .review-add[disabled] { background: rgba(34,211,170,.12); color: #0f9f7e; opacity: 1; }
+.related-section { margin-top: 32rpx; }
+.related-list { display: flex; flex-wrap: wrap; }
+.related-list button { margin: 0 12rpx 12rpx 0; padding: 14rpx 20rpx; border-radius: 16rpx; background: #f1f5f9; color: #0f172a; font-size: 23rpx; line-height: 1.4; text-align: left; }
+.related-list text { display: block; margin-top: 5rpx; color: #94a3b8; font-size: 19rpx; }
 .no-result { padding: 70rpx 20rpx; text-align: center; }
 .no-result-symbol { display: flex; align-items: center; justify-content: center; width: 90rpx; height: 90rpx; margin: 0 auto; border-radius: 50%; background: #edf2f7; color: #94a3b8; font-size: 42rpx; }
 .no-result-title { margin-top: 24rpx; font-size: 29rpx; font-weight: 500; }

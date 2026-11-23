@@ -1,4 +1,4 @@
-import { ApiWord, getReviewWordItems, getStudyWords, removeReviewWord, showRequestError, submitStudySession } from '../../utils/api'
+import { ApiWord, getReviewWordItems, getStudyWords, masterReviewWord, showRequestError, submitStudySession } from '../../utils/api'
 import { playWordAudio, stopWordAudio } from '../../utils/audio'
 
 type StudyTouch = { touches: Array<{ clientX?: number; x?: number }> }
@@ -38,7 +38,7 @@ Page({
 
   onLoad(query: { library?: string }) {
     if (query.library === 'review') {
-      getReviewWordItems().then((words) => this.initializeWords('复习清单', 0, words, 'review')).catch((error) => this.handleLoadError(error))
+      getReviewWordItems().then((words) => this.initializeWords('常用术语', 0, words, 'review')).catch((error) => this.handleLoadError(error))
       return
     }
     getStudyWords(query.library || 'basic').then(({ library, words }) => {
@@ -47,12 +47,12 @@ Page({
   },
 
   handleLoadError(error: unknown) {
-    this.setData({ loading: false, loadError: error instanceof Error ? error.message : '学习内容加载失败' })
+    this.setData({ loading: false, loadError: error instanceof Error ? error.message : '术语内容加载失败' })
     showRequestError(error)
   },
 
   initializeWords(libraryName: string, libraryId: number, words: ApiWord[], practiceMode: 'library' | 'review') {
-    if (words.length === 0) throw new Error(practiceMode === 'review' ? '复习清单为空，请先在词典中添加词汇' : '该词库暂未收录单词')
+    if (words.length === 0) throw new Error(practiceMode === 'review' ? '常用清单为空，请先在术语详情中添加' : '该术语集暂未收录内容')
     this.setData({ libraryId, libraryName, practiceMode, words, currentWord: words[0], loading: false, loadError: '' })
     tt.setNavigationBarTitle({ title: libraryName })
     if (tt.getStorageSync('codespeak_autoplay')) this.playAudio()
@@ -118,7 +118,7 @@ Page({
   saveSession(results: StudyResult[]) {
     this.setData({ saving: true, saveError: false })
     const request = this.data.practiceMode === 'review'
-      ? Promise.all(results.filter((item) => item.status === 'known').map((item) => removeReviewWord(item.wordId)))
+      ? Promise.all(results.filter((item) => item.status === 'known').map((item) => masterReviewWord(item.wordId)))
       : submitStudySession(this.data.libraryId, results)
     request.then(() => {
       this.setData({ saving: false })

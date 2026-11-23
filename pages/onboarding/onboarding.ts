@@ -28,14 +28,10 @@ Page({
 
   completeSetup() {
     if (this.data.saving) return
-    if (this.data.selectedCount === 0) {
-      tt.showToast({ title: '请至少选择一个词库', icon: 'none' })
-      return
-    }
     this.setData({ saving: true })
     savePreferences(this.data.selectedIds).then(() => {
       tt.setStorageSync('codespeak_onboarded', true)
-      tt.showToast({ title: '学习偏好已保存', icon: 'success', duration: 800 })
+      tt.showToast({ title: '术语集已保存', icon: 'success', duration: 800 })
       setTimeout(() => {
         if (this.data.isEditing) tt.navigateBack({ delta: 1 })
         else tt.switchTab({ url: '/pages/index/index' })
@@ -44,5 +40,7 @@ Page({
       this.setData({ saving: false })
       showRequestError(error)
     })
-  }
+  },
+
+  skipSetup() { tt.switchTab({ url: '/pages/dictionary/dictionary' }) }
 })

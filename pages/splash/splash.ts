@@ -15,7 +15,6 @@ Page({
     tt.login({
       force: true,
       success: (response) => {
-        console.log(response.code)
         const startedAt = Date.now()
         login(response.code).then((result) => {
           tt.setStorageSync('codespeak_token', result.token)
@@ -24,8 +23,7 @@ Page({
           tt.setStorageSync('codespeak_autoplay', result.user.autoplay)
           const remaining = Math.max(0, 3000 - (Date.now() - startedAt))
           setTimeout(() => {
-            if (result.onboarded) tt.switchTab({ url: '/pages/index/index' })
-            else tt.redirectTo({ url: '/pages/onboarding/onboarding' })
+            tt.switchTab({ url: '/pages/index/index' })
           }, remaining)
         }).catch((error) => {
           this.setData({ loading: false })

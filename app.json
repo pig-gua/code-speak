@@ -22,8 +22,8 @@
     "borderStyle": "white",
     "list": [
       { "pagePath": "pages/index/index", "text": "首页", "iconPath": "assets/tabbar/home.png", "selectedIconPath": "assets/tabbar/home-active.png" },
-      { "pagePath": "pages/library/library", "text": "词库", "iconPath": "assets/tabbar/library.png", "selectedIconPath": "assets/tabbar/library-active.png" },
-      { "pagePath": "pages/dictionary/dictionary", "text": "词典", "iconPath": "assets/tabbar/dictionary.png", "selectedIconPath": "assets/tabbar/dictionary-active.png" },
+      { "pagePath": "pages/library/library", "text": "术语集", "iconPath": "assets/tabbar/library.png", "selectedIconPath": "assets/tabbar/library-active.png" },
+      { "pagePath": "pages/dictionary/dictionary", "text": "查术语", "iconPath": "assets/tabbar/dictionary.png", "selectedIconPath": "assets/tabbar/dictionary-active.png" },
       { "pagePath": "pages/profile/profile", "text": "我的", "iconPath": "assets/tabbar/profile.png", "selectedIconPath": "assets/tabbar/profile-active.png" }
     ]
   }

@@ -1,45 +1,48 @@
-import { ApiLibrary, ApiWord, getDashboard, getReviewWords, showRequestError } from '../../utils/api'
+import { ApiLibrary, ApiWord, getDashboard, showRequestError } from '../../utils/api'
 import { playWordAudio, stopWordAudio } from '../../utils/audio'
+
+type SearchEvent = { detail?: { value?: string }; currentTarget?: { dataset?: { word?: string } } }
 
 Page({
   data: {
-    progress: 0, continueId: '', continueName: '请选择学习词库', continueLearned: 0, continueTotal: 0,
-    totalLearned: 0, totalMastered: 0, streakDays: 0, reviewCount: 0, libraries: [] as ApiLibrary[], dailyWord: null as ApiWord | null,
-    loading: true, loadError: ''
+    query: '', searchCount: 0, favoriteCount: 0, recentSearches: [] as string[],
+    libraries: [] as ApiLibrary[], dailyWord: null as ApiWord | null, loading: true, loadError: ''
   },
+
   onShow() { this.loadDashboard() },
+
   loadDashboard() {
     this.setData({ loading: true, loadError: '' })
-    Promise.all([getDashboard(), getReviewWords()]).then(([dashboard, review]) => {
-      const current = dashboard.continueLibrary
+    getDashboard().then((dashboard) => {
       this.setData({
         libraries: dashboard.libraries,
-        continueId: current?.code || '',
-        continueName: current ? `${current.name}核心词汇` : '请选择学习词库',
-        continueLearned: current?.learned || 0,
-        continueTotal: current?.total || 0,
-        progress: current?.progress || 0,
-        totalLearned: dashboard.totalLearned,
-        totalMastered: dashboard.totalMastered,
-        streakDays: dashboard.streakDays,
-        reviewCount: review.wordIds.length,
+        searchCount: dashboard.searchCount,
+        favoriteCount: dashboard.favoriteCount,
+        recentSearches: dashboard.recentSearches,
         dailyWord: dashboard.dailyWord,
         loading: false
       })
     }).catch((error) => {
-      this.setData({ loading: false, loadError: error instanceof Error ? error.message : '首页加载失败' })
+      this.setData({ loading: false, loadError: error instanceof Error ? error.message : '工作台加载失败' })
       showRequestError(error)
     })
   },
-  startLearning(event: { currentTarget: { dataset: { id?: string } } }) {
-    const library = event.currentTarget.dataset.id || this.data.continueId
-    if (!library) {
-      this.openLibraries()
-      return
-    }
-    tt.navigateTo({ url: `/pages/study/study?library=${library}` })
+
+  handleInput(event: SearchEvent) { this.setData({ query: event.detail?.value || '' }) },
+  handleConfirm() { this.openDictionary(this.data.query) },
+  quickSearch(event: SearchEvent) { this.openDictionary(event.currentTarget?.dataset?.word || '') },
+
+  openDictionary(query?: string | Record<string, unknown>) {
+    const normalized = typeof query === 'string' ? query.trim() : ''
+    if (normalized) tt.setStorageSync('codespeak_pending_search', normalized)
+    tt.switchTab({ url: '/pages/dictionary/dictionary' })
+  },
+
+  startLearning(event: { currentTarget: { dataset: { id: string } } }) {
+    tt.navigateTo({ url: `/pages/study/study?library=${event.currentTarget.dataset.id}` })
   },
   openLibraries() { tt.switchTab({ url: '/pages/library/library' }) },
+  openPreferences() { tt.navigateTo({ url: '/pages/onboarding/onboarding?mode=edit' }) },
   openReview() { tt.navigateTo({ url: '/pages/review/review' }) },
   playAudio() { if (this.data.dailyWord) playWordAudio(this.data.dailyWord) },
   onHide() { stopWordAudio() },

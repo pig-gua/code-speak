@@ -1,13 +1,16 @@
 <view class="review-page">
-  <view class="review-eyebrow">REVIEW & REMEMBER</view><view class="review-title">复习，让表达更笃定</view>
-  <view class="review-overview"><view><view class="review-count">{{words.length}}</view><view class="review-count-label">个待复习词汇</view></view><button class="review-start" disabled="{{words.length === 0}}" bindtap="startReview">开始复习 →</button></view>
-  <view class="review-loading" tt:if="{{loading}}">正在加载复习清单...</view>
-  <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">复习清单暂时无法加载</view><view>{{loadError}}</view><button class="page-retry" bindtap="loadWords">重新加载</button></view>
+  <view class="review-eyebrow">FREQUENT TERMS</view><view class="review-title">常用术语，随用随查</view><view class="review-subtitle">收藏规范表达，记录你的工作上下文</view>
+  <view class="review-overview"><view><view class="review-count">{{words.length}}</view><view class="review-count-label">个常用术语</view></view><button class="review-start" disabled="{{words.length === 0}}" bindtap="startReview">术语速览 →</button></view>
+  <view class="review-loading" tt:if="{{loading}}">正在加载常用术语...</view>
+  <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">常用术语暂时无法加载</view><view>{{loadError}}</view><button class="page-retry" bindtap="loadWords">重新加载</button></view>
   <view class="review-list" tt:else>
     <view class="review-word-card" tt:for="{{words}}" tt:key="id">
-      <view class="review-word-main"><view class="review-word">{{item.word}}</view><view class="review-phonetic">{{item.phonetic}}</view><view class="review-full-name" tt:if="{{item.fullName}}">{{item.fullName}}</view><view class="review-meaning">{{item.meaning}}</view></view>
-      <view class="review-word-actions"><button data-id="{{item.id}}" bindtap="playAudio">▶</button><button class="remove" data-id="{{item.id}}" catchtap="removeWord">×</button></view>
+      <view class="review-card-top"><view><view class="review-library">{{item.libraryName}}</view><view class="review-word">{{item.word}}</view></view><view class="review-word-actions"><button data-id="{{item.id}}" bindtap="playAudio">▶</button><button data-id="{{item.id}}" bindtap="copyWord">复制</button><button class="remove" data-id="{{item.id}}" bindtap="removeWord">×</button></view></view>
+      <view class="review-phonetic">{{item.phonetic}}</view><view class="review-full-name" tt:if="{{item.fullName}}">{{item.fullName}}</view><view class="review-meaning">{{item.meaning}}</view>
+      <button class="note-button" data-id="{{item.id}}" bindtap="editNote">{{item.note ? '编辑工作备注' : '＋ 添加工作备注'}}</button>
+      <view class="note-display" tt:if="{{item.note && editingWordId !== item.id}}">{{item.note}}</view>
+      <view class="note-editor" tt:if="{{editingWordId === item.id}}"><input value="{{noteDraft}}" maxlength="120" placeholder="例如：需求评审前确认接口定义" bindinput="handleNoteInput" /><view><button bindtap="cancelNote">取消</button><button class="save-note" loading="{{savingNote}}" bindtap="saveNote">保存备注</button></view></view>
     </view>
-    <view class="review-empty" tt:if="{{words.length === 0}}"><view class="review-empty-icon">✓</view><view class="review-empty-title">复习清单已清空</view><view class="review-empty-copy">在词典或学习卡片中标记“需复习”，即可加入清单</view></view>
+    <view class="review-empty" tt:if="{{words.length === 0}}"><view class="review-empty-icon">☆</view><view class="review-empty-title">还没有常用术语</view><view class="review-empty-copy">在术语详情点击“加入常用术语”，即可收藏并添加工作备注</view></view>
   </view>
 </view>

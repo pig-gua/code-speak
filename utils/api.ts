@@ -19,6 +19,8 @@ export type ApiWord = {
   fullName?: string
   meaning: string
   example: string
+  note?: string
+  libraryName?: string
 }
 
 type ApiResponse<T> = { code: number; message: string; data: T }
@@ -80,7 +82,7 @@ export async function addLibrary(code: string) {
 export async function getStudyWords(code: string) {
   const libraries = await getLibraries()
   const library = libraries.find((item) => item.code === code)
-  if (!library) throw new Error('词库不存在')
+  if (!library) throw new Error('术语集不存在')
   const words = await request<ApiWord[]>(`/libraries/${library.id}/words`)
   return { library, words }
 }
@@ -97,6 +99,9 @@ export function getDashboard() {
     streakDays: number
     dailyWord: ApiWord
     libraries: ApiLibrary[]
+    searchCount: number
+    favoriteCount: number
+    recentSearches: string[]
   }>('/dashboard')
 }
 
@@ -104,11 +109,14 @@ export function searchDictionary(query = '', recordHistory = false) {
   return request<{ query: string; results: ApiWord[]; history: string[]; hotWords: ApiWord[] }>(`/dictionary?query=${encodeURIComponent(query)}&recordHistory=${recordHistory}`)
 }
 export function clearDictionaryHistory() { return request<string[]>('/dictionary/history', 'DELETE') }
+export function getRelatedWords(wordId: number) { return request<ApiWord[]>(`/dictionary/${wordId}/related`) }
 
 export function getReviewWords() { return request<{ wordIds: number[] }>('/review-words') }
 export function getReviewWordItems() { return request<ApiWord[]>('/review-words/items') }
 export function addReviewWord(wordId: number) { return request<{ wordIds: number[] }>(`/review-words/${wordId}`, 'POST') }
 export function removeReviewWord(wordId: number) { return request<{ wordIds: number[] }>(`/review-words/${wordId}`, 'DELETE') }
+export function masterReviewWord(wordId: number) { return request<{ wordIds: number[] }>(`/review-words/${wordId}/master`, 'POST') }
+export function updateReviewNote(wordId: number, note: string) { return request<ApiWord>(`/review-words/${wordId}/note`, 'PATCH', { note }) }
 
 export function getProfile() {
   return request<{
@@ -117,6 +125,8 @@ export function getProfile() {
     totalLearned: number
     totalMastered: number
     streakDays: number
+    searchCount: number
+    favoriteCount: number
   }>('/users/me')
 }
 

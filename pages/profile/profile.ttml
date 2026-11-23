@@ -4,14 +4,15 @@
   <view tt:else>
   <view class="profile-card">
     <open-data class="avatar avatar-open-data" type="userAvatarUrl"></open-data>
-    <view class="profile-info"><open-data class="profile-name" type="userNickName"></open-data><view class="profile-id">{{levelTip}}</view></view><view class="profile-badge">{{levelBadge}}</view>
+    <view class="profile-info"><open-data class="profile-name" type="userNickName"></open-data><view class="profile-id">程序员术语效率工作台</view></view><view class="profile-badge">PRO</view>
   </view>
-  <view class="profile-stats"><view><text>{{totalLearned}}</text><view>累计学习</view></view><view><text class="green">{{totalMastered}}</text><view>已经认识</view></view><view><text>{{streakDays}}</text><view>连续学习 / 天</view></view></view>
+  <view class="profile-stats"><view><text>{{searchCount}}</text><view>查询术语</view></view><view><text class="green">{{favoriteCount}}</text><view>常用术语</view></view><view><text>{{libraryCount}}</text><view>常用场景</view></view></view>
   <view class="menu-group">
-    <view class="menu-item" bindtap="openLibraries"><view class="menu-symbol">FE</view><view class="menu-name">我的词库</view><view class="menu-extra">{{libraryCount}} 个词库</view><view class="menu-arrow">›</view></view>
-    <view class="menu-item" bindtap="openPreferences"><view class="menu-symbol teal">SE</view><view class="menu-name">偏好词库设置</view><view class="menu-arrow">›</view></view>
+    <view class="menu-item" bindtap="openFavorites"><view class="menu-symbol">☆</view><view class="menu-name">常用术语与工作备注</view><view class="menu-extra">{{favoriteCount}} 个术语</view><view class="menu-arrow">›</view></view>
+    <view class="menu-item" bindtap="openLibraries"><view class="menu-symbol">FE</view><view class="menu-name">工作场景术语集</view><view class="menu-extra">{{libraryCount}} 个场景</view><view class="menu-arrow">›</view></view>
+    <view class="menu-item" bindtap="openPreferences"><view class="menu-symbol teal">SE</view><view class="menu-name">常用场景设置</view><view class="menu-arrow">›</view></view>
   </view>
-  <view class="settings-title">学习设置</view>
+  <view class="settings-title">工具设置</view>
   <view class="menu-group">
     <view class="menu-item"><view class="menu-symbol teal">▶</view><view class="menu-name">自动播放发音</view><switch checked="{{autoplay}}" color="#2563EB" bindchange="toggleAutoplay" /></view>
     <view class="menu-item" bindtap="showPrivacy"><view class="menu-symbol">PR</view><view class="menu-name">隐私说明</view><view class="menu-arrow">›</view></view>

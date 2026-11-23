@@ -1,32 +1,22 @@
 <view class="home-page">
-  <view class="page-state" tt:if="{{loading}}">正在准备今天的学习内容...</view>
-  <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">首页暂时无法加载</view><view>{{loadError}}</view><button class="page-retry" bindtap="loadDashboard">重新加载</button></view>
+  <view class="page-state" tt:if="{{loading}}">正在准备术语工作台...</view>
+  <view class="page-state" tt:elif="{{loadError}}"><view class="page-state-title">工作台暂时无法加载</view><view>{{loadError}}</view><button class="page-retry" bindtap="loadDashboard">重新加载</button></view>
   <view tt:else>
-  <view class="home-header">
-    <view><view class="eyebrow">CODESPEAK</view><view class="page-title">今天，也从开口开始</view><view class="page-subtitle">每一个术语，都值得被准确表达</view></view>
-    <image class="mini-logo" src="/icon-1024.jpg" mode="aspectFit" />
-  </view>
-  <view class="continue-card">
-    <view class="continue-label">继续学习</view><view class="continue-title">{{continueName}}</view><view class="continue-meta">已学习 {{continueLearned}} / {{continueTotal}} 个单词</view>
-    <view class="hero-progress"><view class="hero-progress-value" style="width: {{progress}}%"></view></view>
-    <button class="continue-button" bindtap="startLearning" data-id="{{continueId}}">{{continueId ? (continueLearned > 0 ? '继续上次学习' : '开始学习') : '去选择词库'}} <text>→</text></button><view class="hero-code">&lt;/&gt;</view>
-  </view>
-  <view class="stats-row">
-    <view class="stat-item"><view class="stat-value">{{totalLearned}}</view><view class="stat-label">累计学习</view></view>
-    <view class="stat-item"><view class="stat-value accent">{{totalMastered}}</view><view class="stat-label">已经认识</view></view>
-    <view class="stat-item"><view class="stat-value">{{streakDays}}<text class="stat-unit">天</text></view><view class="stat-label">连续学习</view></view>
-  </view>
-  <view class="review-entry" bindtap="openReview"><view class="review-entry-icon">↺</view><view class="review-entry-info"><view>复习清单</view><text>把标记过的术语再巩固一次</text></view><view class="review-entry-count">{{reviewCount}} 词 ›</view></view>
-  <view class="section-heading"><view class="section-title">每日一词</view><view class="section-tag">TODAY</view></view>
-  <view class="daily-card" tt:if="{{dailyWord}}">
-    <view class="word-topline"><view class="word-type">{{dailyWord.fullName ? '缩写' : '专业词汇'}}</view><button class="audio-button" bindtap="playAudio">▶</button></view>
-    <view class="daily-word">{{dailyWord.word}}</view><view class="phonetic">{{dailyWord.phonetic}}</view><view class="full-name">{{dailyWord.fullName}}</view><view class="meaning">{{dailyWord.meaning}}</view>
-  </view>
-  <view class="section-heading library-heading"><view class="section-title">我的词库</view><button class="text-button" bindtap="openLibraries">全部词库 ›</button></view>
-  <view class="home-library" tt:for="{{libraries}}" tt:key="id" bindtap="startLearning" data-id="{{item.code}}">
-    <view class="library-symbol">{{item.symbol}}</view>
-    <view class="library-info"><view class="library-name">{{item.name}}</view><view class="library-progress"><view style="width: {{item.progress}}%"></view></view></view>
-    <view class="library-count">{{item.learned}}<text>/{{item.total}}</text></view>
-  </view>
+    <view class="home-header"><view><view class="eyebrow">CODESPEAK WORKSPACE</view><view class="page-title">技术沟通，从准确表达开始</view><view class="page-subtitle">专业术语随查随用，让协作更高效</view></view><image class="mini-logo" src="/icon-1024.jpg" mode="aspectFit" /></view>
+    <view class="workspace-hero">
+      <view class="workspace-label">DEVELOPER TERM SEARCH</view><view class="workspace-title">今天需要确认哪个术语？</view>
+      <view class="workspace-search"><text>⌕</text><input value="{{query}}" placeholder="输入英文、缩写全称或中文释义" placeholder-class="workspace-placeholder" confirm-type="search" bindinput="handleInput" bindconfirm="handleConfirm" /><button bindtap="handleConfirm">查询</button></view>
+      <view class="quick-searches"><text>快捷查询</text><button data-word="API" bindtap="quickSearch">API</button><button data-word="Cache" bindtap="quickSearch">Cache</button><button data-word="Deployment" bindtap="quickSearch">Deployment</button></view>
+    </view>
+    <view class="stats-row"><view class="stat-item"><view class="stat-value">{{searchCount}}</view><view class="stat-label">查询术语</view></view><view class="stat-item" bindtap="openReview"><view class="stat-value accent">{{favoriteCount}}</view><view class="stat-label">常用术语</view></view><view class="stat-item" bindtap="openLibraries"><view class="stat-value">{{libraries.length}}</view><view class="stat-label">我的术语集</view></view></view>
+    <view class="review-entry" bindtap="openReview"><view class="review-entry-icon">☆</view><view class="review-entry-info"><view>常用术语</view><text>收藏规范表达，添加工作备注，随用随查</text></view><view class="review-entry-count">{{favoriteCount}} 词 ›</view></view>
+    <view class="section-heading"><view class="section-title">最近查询</view><button class="text-button" bindtap="openDictionary">全部记录 ›</button></view>
+    <view class="recent-searches" tt:if="{{recentSearches.length}}"><button tt:for="{{recentSearches}}" tt:key="*this" data-word="{{item}}" bindtap="quickSearch">{{item}}</button></view>
+    <view class="recent-empty" tt:else>搜索过的术语会保存在这里，方便再次使用</view>
+    <view class="section-heading"><view class="section-title">术语参考</view><view class="section-tag">QUICK REFERENCE</view></view>
+    <view class="daily-card" tt:if="{{dailyWord}}"><view class="word-topline"><view class="word-type">{{dailyWord.fullName ? '缩写术语' : '专业术语'}}</view><button class="audio-button" bindtap="playAudio">▶</button></view><view class="daily-word">{{dailyWord.word}}</view><view class="phonetic">{{dailyWord.phonetic}}</view><view class="full-name">{{dailyWord.fullName}}</view><view class="meaning">{{dailyWord.meaning}}</view></view>
+    <view class="section-heading library-heading"><view class="section-title">工作场景术语</view><button class="text-button" bindtap="openLibraries">全部术语集 ›</button></view>
+    <view class="home-library" tt:for="{{libraries}}" tt:key="id" bindtap="startLearning" data-id="{{item.code}}"><view class="library-symbol">{{item.symbol}}</view><view class="library-info"><view class="library-name">{{item.name}}</view><view class="library-description">{{item.description}}</view></view><view class="library-count">{{item.total}}<text> 词 ›</text></view></view>
+    <view class="library-empty" tt:if="{{libraries.length === 0}}"><view>尚未选择工作场景术语集</view><button bindtap="openPreferences">去选择</button></view>
   </view>
 </view>
